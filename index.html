@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#11130f" />
+    <title>Elsewhere — find your next rabbit hole</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="wordmark" href="#" aria-label="Elsewhere home">
+          <span class="brand-mark">e<span>.</span></span>
+          <span>elsewhere</span>
+        </a>
+
+        <div class="sidebar-label">YOUR SPACE</div>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-view="discover"><span class="nav-icon">⌕</span> Discover</button>
+          <button class="nav-link" data-view="saved"><span class="nav-icon">♡</span> Your shelf <span class="saved-count" id="saved-count">0</span></button>
+          <button class="nav-link" data-view="history"><span class="nav-icon">◷</span> Watch history</button>
+        </nav>
+
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-label">TAKE A DETOUR</div>
+        <nav class="mood-nav" aria-label="Browse by mood">
+          <button class="mood-link" data-category="Curious"><span class="mood-dot dot-lime"></span> Curious</button>
+          <button class="mood-link" data-category="Unwind"><span class="mood-dot dot-blue"></span> Unwind</button>
+          <button class="mood-link" data-category="Get inspired"><span class="mood-dot dot-orange"></span> Get inspired</button>
+          <button class="mood-link" data-category="Go deep"><span class="mood-dot dot-purple"></span> Go deep</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-note">
+            <span class="note-spark">✳</span>
+            <p>Good things happen<br />when you wander.</p>
+            <span class="note-caption">A little less scroll. A little more soul.</span>
+          </div>
+          <button class="profile-button" aria-label="Your profile">
+            <span class="avatar">J</span>
+            <span class="profile-copy"><strong>Jamie Parker</strong><small>Curious by nature</small></span>
+            <span class="profile-more">···</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button>
+          <div class="breadcrumb"><span>YOUR SPACE</span><span class="crumb-slash">/</span><strong id="current-page">Discover</strong></div>
+          <label class="search-box">
+            <span class="search-icon">⌕</span>
+            <input id="search-input" type="search" placeholder="Find something wonderful..." autocomplete="off" />
+            <kbd>⌘ K</kbd>
+          </label>
+          <button class="top-avatar" aria-label="Your profile">J</button>
+        </header>
+
+        <div class="page-wrap">
+          <section class="welcome-row">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> SATURDAY, NOVEMBER 28</div>
+              <h1 id="page-title">Find your next<br /><em>rabbit hole.</em></h1>
+              <p class="welcome-copy">A handpicked corner of the internet. No noise, just the good stuff.</p>
+            </div>
+            <div class="daily-stamp" aria-label="Made for curious minds">
+              <span class="stamp-icon">✳</span>
+              <span>MADE FOR<br /><strong>CURIOUS MINDS</strong></span>
+            </div>
+          </section>
+
+          <section class="feature-card" aria-label="Featured collection">
+            <img class="feature-image" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85" alt="" />
+            <div class="feature-shade"></div>
+            <div class="feature-content">
+              <div class="feature-kicker"><span class="live-dot"></span> THIS WEEK'S DETOUR <span class="feature-separator">·</span> 4 VIDEOS</div>
+              <h2>The art of<br />getting lost.</h2>
+              <p>For when the map ends and the interesting things begin.</p>
+              <button class="feature-button" id="explore-feature">Explore the collection <span>↗</span></button>
+            </div>
+            <div class="feature-index">01 <span>/ 04</span></div>
+            <div class="feature-decoration">TAKE<br />THE<br />LONG WAY</div>
+          </section>
+
+          <section class="mood-section">
+            <div class="section-heading">
+              <div>
+                <span class="section-overline">WHAT SOUNDS GOOD?</span>
+                <h2>Pick a feeling <span class="heading-spark">✳</span></h2>
+              </div>
+              <button class="text-button" id="surprise-button">Surprise me <span>↗</span></button>
+            </div>
+            <div class="mood-chips" id="mood-chips">
+              <button class="mood-chip selected" data-filter="All"><span>✳</span> A bit of everything</button>
+              <button class="mood-chip" data-filter="Curious"><span>◉</span> Curious</button>
+              <button class="mood-chip" data-filter="Unwind"><span>☾</span> Unwind</button>
+              <button class="mood-chip" data-filter="Get inspired"><span>↗</span> Get inspired</button>
+              <button class="mood-chip" data-filter="Go deep"><span>◎</span> Go deep</button>
+            </div>
+          </section>
+
+          <section class="video-section">
+            <div class="video-section-heading">
+              <div>
+                <span class="section-overline" id="feed-overline">A GOOD PLACE TO START</span>
+                <h2 id="feed-title">Little things, big worlds<span class="heading-period">.</span></h2>
+              </div>
+              <span class="video-count" id="video-count">06 STORIES</span>
+            </div>
+            <div class="video-grid" id="video-grid"></div>
+            <div class="empty-state" id="empty-state" hidden>
+              <span>◌</span>
+              <h3>No detours found.</h3>
+              <p>Try a different search or pick another feeling.</p>
+              <button class="text-button" id="clear-filters">Show me everything ↗</button>
+            </div>
+          </section>
+
+          <footer class="footer"><span>ELSEWHERE © 2025</span><span>THE INTERNET, A LITTLE MORE HUMAN <b>✳</b></span></footer>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="modal-backdrop" id="watch-modal" aria-hidden="true">
+      <div class="watch-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" id="modal-close" aria-label="Close video">×</button>
+        <div class="modal-player" id="modal-player"></div>
+        <div class="modal-details">
+          <div><span class="section-overline" id="modal-category"></span><h2 id="modal-title"></h2><p id="modal-description"></p></div>
+          <button class="save-button modal-save" id="modal-save">♡ <span>Save for later</span></button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
