@@ -3,8 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#11130f" />
-    <title>Elsewhere — find your next rabbit hole</title>
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="Samarveer Iyuer — a sigma boy. Watch, share, and discover videos." />
+    <title>Samarveer Iyuer — A sigma boy</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -13,115 +14,84 @@
   </head>
   <body>
     <div class="app-shell">
-      <aside class="sidebar" id="sidebar">
-        <a class="wordmark" href="#" aria-label="Elsewhere home">
-          <span class="brand-mark">e<span>.</span></span>
-          <span>elsewhere</span>
-        </a>
-
-        <div class="sidebar-label">YOUR SPACE</div>
-        <nav class="primary-nav" aria-label="Main navigation">
-          <button class="nav-link active" data-view="discover"><span class="nav-icon">⌕</span> Discover</button>
-          <button class="nav-link" data-view="saved"><span class="nav-icon">♡</span> Your shelf <span class="saved-count" id="saved-count">0</span></button>
-          <button class="nav-link" data-view="history"><span class="nav-icon">◷</span> Watch history</button>
-        </nav>
-
-        <div class="sidebar-divider"></div>
-        <div class="sidebar-label">TAKE A DETOUR</div>
-        <nav class="mood-nav" aria-label="Browse by mood">
-          <button class="mood-link" data-category="Curious"><span class="mood-dot dot-lime"></span> Curious</button>
-          <button class="mood-link" data-category="Unwind"><span class="mood-dot dot-blue"></span> Unwind</button>
-          <button class="mood-link" data-category="Get inspired"><span class="mood-dot dot-orange"></span> Get inspired</button>
-          <button class="mood-link" data-category="Go deep"><span class="mood-dot dot-purple"></span> Go deep</button>
-        </nav>
-
-        <div class="sidebar-bottom">
-          <div class="sidebar-note">
-            <span class="note-spark">✳</span>
-            <p>Good things happen<br />when you wander.</p>
-            <span class="note-caption">A little less scroll. A little more soul.</span>
-          </div>
-          <button class="profile-button" aria-label="Your profile">
-            <span class="avatar">J</span>
-            <span class="profile-copy"><strong>Jamie Parker</strong><small>Curious by nature</small></span>
-            <span class="profile-more">···</span>
+      <header class="topbar">
+        <div class="brand-area">
+          <button class="mobile-menu" id="mobile-menu" aria-label="Toggle navigation">☰</button>
+          <a class="wordmark" href="#" aria-label="Samarveer Iyuer home">
+            <span class="brand-mark"><img src="assets/ituer-mark.png" alt="" /></span>
+            <span class="brand-copy"><strong>Samarveer Iyuer</strong><small>A sigma boy</small></span>
+          </a>
+        </div>
+        <div class="search-area">
+          <label class="search-box">
+            <input id="search-input" type="search" placeholder="Search" autocomplete="off" aria-label="Search videos" />
+          </label>
+          <button class="search-submit" id="search-submit" aria-label="Search">⌕</button>
+          <button class="voice-search" id="voice-search" aria-label="Voice search">♩</button>
+        </div>
+        <div class="header-actions">
+          <button class="create-button" id="create-button"><span>＋</span> Create</button>
+          <button class="top-avatar" id="channel-button" aria-label="Edit channel" title="Edit channel">
+            <span id="channel-avatar-initials">J</span>
+            <img id="channel-avatar-image" alt="" hidden />
           </button>
         </div>
+      </header>
+
+      <aside class="sidebar" id="sidebar">
+        <nav class="side-group" aria-label="Main navigation">
+          <button class="nav-link active" data-view="discover"><span class="nav-icon">⌂</span><span>Home</span></button>
+          <button class="nav-link" data-view="shorts"><span class="nav-icon shorts-icon">▷</span><span>Shorts</span></button>
+          <button class="nav-link" data-view="subscriptions"><span class="nav-icon">▤</span><span>Subscriptions</span></button>
+        </nav>
+        <div class="sidebar-divider"></div>
+        <nav class="side-group" aria-label="Your videos">
+          <div class="side-heading">You <span>›</span></div>
+          <button class="nav-link" id="edit-channel-button" data-action="edit-channel"><span class="nav-icon">✎</span><span>Edit channel</span></button>
+          <button class="nav-link" data-view="history"><span class="nav-icon">◷</span><span>History</span></button>
+          <button class="nav-link" data-view="saved"><span class="nav-icon">▤</span><span>Playlists</span></button>
+          <button class="nav-link" data-view="my-videos"><span class="nav-icon">▣</span><span>Your videos</span></button>
+          <button class="nav-link" data-view="saved"><span class="nav-icon">◴</span><span>Watch later</span><span class="saved-count" id="saved-count">0</span></button>
+          <button class="nav-link" data-view="saved"><span class="nav-icon">♡</span><span>Liked videos</span></button>
+        </nav>
+        <div class="sidebar-divider"></div>
+        <nav class="side-group" aria-label="Explore">
+          <div class="side-heading">Explore</div>
+          <button class="nav-link mood-link" data-category="Trending"><span class="nav-icon">↗</span><span>Trending</span></button>
+          <button class="nav-link mood-link" data-category="Science"><span class="nav-icon">◎</span><span>Science</span></button>
+          <button class="nav-link mood-link" data-category="Travel"><span class="nav-icon">↗</span><span>Travel</span></button>
+          <button class="nav-link mood-link" data-category="Nature"><span class="nav-icon">♧</span><span>Nature</span></button>
+        </nav>
+        <div class="sidebar-divider"></div>
+        <div class="side-note">Samarveer Iyuer — a sigma boy's place for videos worth sharing.</div>
       </aside>
 
       <main class="main-content">
-        <header class="topbar">
-          <button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button>
-          <div class="breadcrumb"><span>YOUR SPACE</span><span class="crumb-slash">/</span><strong id="current-page">Discover</strong></div>
-          <label class="search-box">
-            <span class="search-icon">⌕</span>
-            <input id="search-input" type="search" placeholder="Find something wonderful..." autocomplete="off" />
-            <kbd>⌘ K</kbd>
-          </label>
-          <button class="top-avatar" aria-label="Your profile">J</button>
-        </header>
-
+        <nav class="category-bar" id="mood-chips" aria-label="Video categories">
+          <button class="mood-chip selected" data-filter="All">All</button>
+          <button class="mood-chip" data-filter="Music">Music</button>
+          <button class="mood-chip" data-filter="DIY">DIY</button>
+          <button class="mood-chip" data-filter="Nature">Nature</button>
+          <button class="mood-chip" data-filter="Architecture">Architecture</button>
+          <button class="mood-chip" data-filter="Science">Science</button>
+          <button class="mood-chip" data-filter="Travel">Travel</button>
+          <button class="mood-chip" data-filter="Gaming">Gaming</button>
+        </nav>
         <div class="page-wrap">
-          <section class="welcome-row">
-            <div>
-              <div class="eyebrow"><span class="eyebrow-line"></span> SATURDAY, NOVEMBER 28</div>
-              <h1 id="page-title">Find your next<br /><em>rabbit hole.</em></h1>
-              <p class="welcome-copy">A handpicked corner of the internet. No noise, just the good stuff.</p>
-            </div>
-            <div class="daily-stamp" aria-label="Made for curious minds">
-              <span class="stamp-icon">✳</span>
-              <span>MADE FOR<br /><strong>CURIOUS MINDS</strong></span>
-            </div>
-          </section>
-
-          <section class="feature-card" aria-label="Featured collection">
-            <img class="feature-image" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85" alt="" />
-            <div class="feature-shade"></div>
-            <div class="feature-content">
-              <div class="feature-kicker"><span class="live-dot"></span> THIS WEEK'S DETOUR <span class="feature-separator">·</span> 4 VIDEOS</div>
-              <h2>The art of<br />getting lost.</h2>
-              <p>For when the map ends and the interesting things begin.</p>
-              <button class="feature-button" id="explore-feature">Explore the collection <span>↗</span></button>
-            </div>
-            <div class="feature-index">01 <span>/ 04</span></div>
-            <div class="feature-decoration">TAKE<br />THE<br />LONG WAY</div>
-          </section>
-
-          <section class="mood-section">
-            <div class="section-heading">
-              <div>
-                <span class="section-overline">WHAT SOUNDS GOOD?</span>
-                <h2>Pick a feeling <span class="heading-spark">✳</span></h2>
-              </div>
-              <button class="text-button" id="surprise-button">Surprise me <span>↗</span></button>
-            </div>
-            <div class="mood-chips" id="mood-chips">
-              <button class="mood-chip selected" data-filter="All"><span>✳</span> A bit of everything</button>
-              <button class="mood-chip" data-filter="Curious"><span>◉</span> Curious</button>
-              <button class="mood-chip" data-filter="Unwind"><span>☾</span> Unwind</button>
-              <button class="mood-chip" data-filter="Get inspired"><span>↗</span> Get inspired</button>
-              <button class="mood-chip" data-filter="Go deep"><span>◎</span> Go deep</button>
-            </div>
-          </section>
-
           <section class="video-section">
             <div class="video-section-heading">
-              <div>
-                <span class="section-overline" id="feed-overline">A GOOD PLACE TO START</span>
-                <h2 id="feed-title">Little things, big worlds<span class="heading-period">.</span></h2>
-              </div>
-              <span class="video-count" id="video-count">06 STORIES</span>
+              <h1 id="feed-title">Recommended</h1>
+              <span class="video-count" id="video-count">06 VIDEOS</span>
             </div>
             <div class="video-grid" id="video-grid"></div>
             <div class="empty-state" id="empty-state" hidden>
-              <span>◌</span>
-              <h3>No detours found.</h3>
-              <p>Try a different search or pick another feeling.</p>
-              <button class="text-button" id="clear-filters">Show me everything ↗</button>
+              <span>⌕</span>
+              <h3>No videos found</h3>
+              <p>Try another search or category.</p>
+              <button class="text-button" id="clear-filters">Clear filters</button>
             </div>
           </section>
-
-          <footer class="footer"><span>ELSEWHERE © 2025</span><span>THE INTERNET, A LITTLE MORE HUMAN <b>✳</b></span></footer>
+          <footer class="footer"><span>Samarveer Iyuer</span><span>A sigma boy.</span></footer>
         </div>
       </main>
     </div>
@@ -135,6 +105,71 @@
           <div><span class="section-overline" id="modal-category"></span><h2 id="modal-title"></h2><p id="modal-description"></p></div>
           <button class="save-button modal-save" id="modal-save">♡ <span>Save for later</span></button>
         </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="create-modal" aria-hidden="true">
+      <div class="create-modal" role="dialog" aria-modal="true" aria-labelledby="create-title">
+        <button class="modal-close" id="create-close" aria-label="Close create video form">×</button>
+        <div class="create-heading">
+          <span class="section-overline">SHARE IT WITH THE COMMUNITY</span>
+          <h2 id="create-title">Create a video post<span>.</span></h2>
+          <p>Add a YouTube video to your Samarveer Iyuer channel. This saves a listing in this browser; it does not upload to YouTube.</p>
+        </div>
+        <form id="create-form">
+          <label class="form-field">Video title
+            <input name="title" type="text" maxlength="120" placeholder="Give this detour a name" required />
+          </label>
+          <label class="form-field">YouTube link
+            <input name="url" type="url" placeholder="https://youtu.be/..." required />
+          </label>
+          <label class="form-field">A few words about it
+            <textarea name="description" rows="3" maxlength="500" placeholder="What makes this one worth a watch?" required></textarea>
+          </label>
+          <label class="form-field">Pick a feeling
+            <select name="category" required>
+              <option value="Nature">Nature</option>
+              <option value="DIY">DIY</option>
+              <option value="Architecture">Architecture</option>
+              <option value="Science">Science</option>
+              <option value="Travel">Travel</option>
+            </select>
+          </label>
+          <p class="form-error" id="create-error" role="alert"></p>
+          <button class="create-submit" type="submit">Post video <span>↗</span></button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="channel-modal" aria-hidden="true">
+      <div class="create-modal channel-modal" role="dialog" aria-modal="true" aria-labelledby="channel-title">
+        <button class="modal-close" id="channel-close" aria-label="Close channel editor">×</button>
+        <div class="create-heading">
+          <span class="section-overline">YOUR SAMARVEER IYUER PROFILE</span>
+          <h2 id="channel-title">Edit your profile<span>.</span></h2>
+          <p>Your profile name is separate from the website name. Changes are saved in this browser.</p>
+        </div>
+        <form id="channel-form">
+          <div class="website-name-field"><span>Website name</span><strong>Samarveer Iyuer</strong></div>
+          <label class="form-field">Channel name
+            <input id="channel-name" name="name" type="text" maxlength="50" placeholder="Your channel name" required />
+          </label>
+          <div class="avatar-editor">
+            <span class="channel-preview" id="channel-preview">
+              <span id="channel-preview-initials">J</span>
+              <img id="channel-preview-image" alt="" hidden />
+            </span>
+            <div class="avatar-editor-actions">
+              <label class="avatar-upload">Choose profile picture
+                <input id="channel-image-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
+              </label>
+              <button class="clear-avatar" id="clear-channel-image" type="button">Remove picture</button>
+            </div>
+          </div>
+          <p class="form-hint">PNG, JPG, WEBP, or GIF. Maximum file size: 1 MB.</p>
+          <p class="form-error" id="channel-error" role="alert"></p>
+          <button class="create-submit" type="submit">Save channel <span>✓</span></button>
+        </form>
       </div>
     </div>
   </body>
