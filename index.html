@@ -13,7 +13,7 @@
     <script src="app.js" defer></script>
   </head>
   <body>
-    <div class="app-shell">
+    <div class="app-shell" id="app-shell">
       <header class="topbar">
         <div class="brand-area">
           <button class="mobile-menu" id="mobile-menu" aria-label="Toggle navigation">☰</button>
@@ -41,12 +41,13 @@
       <aside class="sidebar" id="sidebar">
         <nav class="side-group" aria-label="Main navigation">
           <button class="nav-link active" data-view="discover"><span class="nav-icon">⌂</span><span>Home</span></button>
-          <button class="nav-link" data-view="shorts"><span class="nav-icon shorts-icon">▷</span><span>Shorts</span></button>
+          <button class="nav-link" data-view="shorts"><span class="nav-icon shorts-icon">▱</span><span>Shorts</span></button>
           <button class="nav-link" data-view="subscriptions"><span class="nav-icon">▤</span><span>Subscriptions</span></button>
         </nav>
         <div class="sidebar-divider"></div>
         <nav class="side-group" aria-label="Your videos">
           <div class="side-heading">You <span>›</span></div>
+          <button class="nav-link" data-view="channel"><span class="nav-icon">◉</span><span>My channel</span></button>
           <button class="nav-link" id="edit-channel-button" data-action="edit-channel"><span class="nav-icon">✎</span><span>Edit channel</span></button>
           <button class="nav-link" data-view="history"><span class="nav-icon">◷</span><span>History</span></button>
           <button class="nav-link" data-view="saved"><span class="nav-icon">▤</span><span>Playlists</span></button>
@@ -58,6 +59,8 @@
         <nav class="side-group" aria-label="Explore">
           <div class="side-heading">Explore</div>
           <button class="nav-link mood-link" data-category="Trending"><span class="nav-icon">↗</span><span>Trending</span></button>
+          <button class="nav-link mood-link" data-category="Music"><span class="nav-icon">♫</span><span>Music</span></button>
+          <button class="nav-link mood-link" data-category="Gaming"><span class="nav-icon">◈</span><span>Gaming</span></button>
           <button class="nav-link mood-link" data-category="Science"><span class="nav-icon">◎</span><span>Science</span></button>
           <button class="nav-link mood-link" data-category="Travel"><span class="nav-icon">↗</span><span>Travel</span></button>
           <button class="nav-link mood-link" data-category="Nature"><span class="nav-icon">♧</span><span>Nature</span></button>
@@ -65,6 +68,7 @@
         <div class="sidebar-divider"></div>
         <div class="side-note">Samarveer Iyuer — a sigma boy's place for videos worth sharing.</div>
       </aside>
+      <button class="sidebar-scrim" id="sidebar-scrim" aria-label="Close navigation"></button>
 
       <main class="main-content">
         <nav class="category-bar" id="mood-chips" aria-label="Video categories">
@@ -76,8 +80,27 @@
           <button class="mood-chip" data-filter="Science">Science</button>
           <button class="mood-chip" data-filter="Travel">Travel</button>
           <button class="mood-chip" data-filter="Gaming">Gaming</button>
+          <button class="mood-chip" data-filter="Comedy">Comedy</button>
+          <button class="mood-chip" data-filter="Recently uploaded">Recently uploaded</button>
+          <button class="mood-chip" data-filter="Live">Live</button>
         </nav>
         <div class="page-wrap">
+          <section class="channel-page" id="channel-page" hidden>
+            <div class="channel-cover"></div>
+            <div class="channel-summary">
+              <span class="channel-hero-avatar" id="channel-hero-avatar">
+                <span id="channel-hero-initials">J</span>
+                <img id="channel-hero-image" alt="" hidden />
+              </span>
+              <div class="channel-summary-copy">
+                <h1 id="channel-display-name">Jamie Parker</h1>
+                <p id="channel-handle">@jamieparker · 0 videos</p>
+                <p class="channel-blurb">Videos shared on Samarveer Iyuer</p>
+              </div>
+              <button class="text-button channel-edit-button" id="channel-page-edit">Edit channel</button>
+            </div>
+            <div class="channel-tabs"><span>Videos</span></div>
+          </section>
           <section class="video-section">
             <div class="video-section-heading">
               <h1 id="feed-title">Recommended</h1>
@@ -114,25 +137,34 @@
         <div class="create-heading">
           <span class="section-overline">SHARE IT WITH THE COMMUNITY</span>
           <h2 id="create-title">Create a video post<span>.</span></h2>
-          <p>Add a YouTube video to your Samarveer Iyuer channel. This saves a listing in this browser; it does not upload to YouTube.</p>
+          <p>Choose a video from your device or add a YouTube link. Posts are saved in this browser and are not published to YouTube.</p>
         </div>
         <form id="create-form">
           <label class="form-field">Video title
             <input name="title" type="text" maxlength="120" placeholder="Give this detour a name" required />
           </label>
-          <label class="form-field">YouTube link
-            <input name="url" type="url" placeholder="https://youtu.be/..." required />
+          <label class="form-field">Video file <span class="field-note">Upload from your device (optional)</span>
+            <input id="video-file" name="file" type="file" accept="video/*" />
           </label>
-          <label class="form-field">A few words about it
-            <textarea name="description" rows="3" maxlength="500" placeholder="What makes this one worth a watch?" required></textarea>
+          <p class="form-hint">Uploaded videos are saved on this browser only. They are not publicly uploaded.</p>
+          <p class="form-or">OR ADD A YOUTUBE LINK</p>
+          <label class="form-field">YouTube link (optional)
+            <input name="url" type="url" placeholder="https://youtu.be/..." />
           </label>
-          <label class="form-field">Pick a feeling
+          <label class="form-field">Description (optional)
+            <textarea name="description" rows="3" maxlength="500" placeholder="Tell people about your video"></textarea>
+          </label>
+          <label class="form-field">Category
             <select name="category" required>
               <option value="Nature">Nature</option>
               <option value="DIY">DIY</option>
               <option value="Architecture">Architecture</option>
               <option value="Science">Science</option>
               <option value="Travel">Travel</option>
+              <option value="Music">Music</option>
+              <option value="Gaming">Gaming</option>
+              <option value="Comedy">Comedy</option>
+              <option value="Live">Live</option>
             </select>
           </label>
           <p class="form-error" id="create-error" role="alert"></p>
